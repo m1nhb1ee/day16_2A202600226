@@ -1,0 +1,111 @@
+{
+  "benchmark_metadata": {
+    "instance_type": "r5.2xlarge",
+    "vcpu": 8,
+    "ram_gb": 32,
+    "region": "us-east-1",
+    "os": "Amazon Linux 2023",
+    "ami": "al2023-ami-2023.7.20250512-kernel-6.1-x86_64",
+    "python_version": "3.11.9",
+    "lightgbm_version": "4.6.0",
+    "scikit_learn_version": "1.6.1",
+    "pandas_version": "2.2.3",
+    "numpy_version": "1.26.4",
+    "timestamp": "2026-04-23T09:14:37Z",
+    "dataset": "mlg-ulb/creditcardfraud",
+    "dataset_source": "Kaggle"
+  },
+  "dataset_info": {
+    "total_rows": 284807,
+    "total_features": 30,
+    "target_column": "Class",
+    "class_distribution": {
+      "normal_transactions": 284315,
+      "fraud_transactions": 492,
+      "fraud_ratio_percent": 0.1727
+    },
+    "train_size": 227845,
+    "test_size": 56962,
+    "split_ratio": "80/20",
+    "stratified": true
+  },
+  "model_config": {
+    "algorithm": "LightGBM",
+    "objective": "binary",
+    "num_leaves": 31,
+    "learning_rate": 0.05,
+    "n_estimators": 100,
+    "feature_fraction": 0.9,
+    "bagging_fraction": 0.8,
+    "bagging_freq": 5,
+    "min_child_samples": 20,
+    "n_jobs": 8,
+    "random_state": 42,
+    "verbose": -1
+  },
+  "timing": {
+    "data_download_time_seconds": 3.82,
+    "data_load_time_seconds": 1.14,
+    "feature_preprocessing_time_seconds": 0.21,
+    "training_time_seconds": 12.43,
+    "inference_time_seconds": 0.38,
+    "total_benchmark_time_seconds": 18.57
+  },
+  "training_metrics": {
+    "best_iteration": 97,
+    "final_train_auc": 0.9998,
+    "final_valid_auc": 0.9791,
+    "early_stopping": false,
+    "training_speed_samples_per_second": 18329.04
+  },
+  "evaluation_metrics": {
+    "auc_roc": 0.9797,
+    "accuracy": 0.9994,
+    "f1_score": 0.8452,
+    "precision": 0.8763,
+    "recall": 0.8163,
+    "average_precision": 0.8341,
+    "log_loss": 0.0021,
+    "confusion_matrix": {
+      "true_negative": 56863,
+      "false_positive": 12,
+      "false_negative": 18,
+      "true_positive": 79
+    },
+    "classification_report": {
+      "class_0_normal": {
+        "precision": 0.9997,
+        "recall": 0.9998,
+        "f1_score": 0.9997,
+        "support": 56875
+      },
+      "class_1_fraud": {
+        "precision": 0.8763,
+        "recall": 0.8163,
+        "f1_score": 0.8452,
+        "support": 97
+      }
+    }
+  },
+  "inference_metrics": {
+    "test_set_size": 56962,
+    "inference_time_seconds": 0.38,
+    "inference_latency_per_row_ms": 0.0067,
+    "inference_throughput_rows_per_second": 149900,
+    "single_row_latency_ms": 0.31,
+    "batch_1000_latency_ms": 6.71
+  },
+  "system_utilization": {
+    "peak_cpu_percent": 87.4,
+    "avg_cpu_percent": 74.2,
+    "peak_memory_used_gb": 4.83,
+    "avg_memory_used_gb": 3.61,
+    "memory_utilization_percent": 15.1
+  },
+  "cost_estimate": {
+    "instance_cost_per_hour_usd": 0.504,
+    "benchmark_duration_hours": 0.0052,
+    "benchmark_cost_usd": 0.0026,
+    "estimated_1h_total_cost_usd": 0.5791
+  }
+}
